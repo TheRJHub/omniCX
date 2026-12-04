@@ -15,10 +15,7 @@ omniCX is a React single-page dashboard on top of a customer-support backend. In
 | **Customer 360** | One customer's profile: interactions, tickets, value, satisfaction and risk |
 | **Agent Orchestration** | Orchestrator and sub-agent fleet health, and agent performance |
 
-## Screenshot
-
 <!-- Add a screenshot of the dashboard here, e.g. docs/screenshot.png -->
-_Screenshot coming soon._
 
 ## Tech stack
 
