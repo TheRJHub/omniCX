@@ -1,16 +1,50 @@
-# React + Vite
+# omniCX
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**An omnichannel customer-experience dashboard for AI-assisted support teams. It shows tickets, customer journeys and AI-agent performance across chat, email and voice.**
 
-Currently, two official plugins are available:
+## What it is
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+omniCX is a React single-page dashboard on top of a customer-support backend. In one place, support leads can see what the AI agents resolved on their own, what went to a human, how each channel performs, and the full history of any customer.
 
-## React Compiler
+| Page | What it shows |
+|---|---|
+| **Accelr8cx Tickets** | Ticket list with status (open, in progress, AI processing, AI resolved, closed) and lookup by ticket number |
+| **Agentic Operations** | AI auto-resolved vs. human-handled volume over the last 7 days, per agent |
+| **Channel Performance** | Chat / email / voice volume trends, with a selectable date range |
+| **Customer Journey** | One customer's interactions across channels and agents, in time order |
+| **Customer 360** | One customer's profile: interactions, tickets, value, satisfaction and risk |
+| **Agent Orchestration** | Orchestrator and sub-agent fleet health, and agent performance |
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Screenshot
 
-## Expanding the ESLint configuration
+<!-- Add a screenshot of the dashboard here, e.g. docs/screenshot.png -->
+_Screenshot coming soon._
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Tech stack
+
+React 19 · Vite · Material UI (MUI 7) · Recharts · Emotion · ESLint
+
+## Setup
+
+**Prerequisites:** Node.js 20+ and a running omniCX backend API.
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create a `.env` file in the project root that points at the backend:
+   ```bash
+   OMNICX_URL=http://localhost:8000
+   ```
+   Vite exposes `OMNICX_*` variables to the app (see `envPrefix` in `vite.config.js`).
+3. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+   Open the URL Vite prints (usually **http://localhost:5173**).
+
+Other scripts: `npm run build` (production build into `dist/`), `npm run preview`, `npm run lint`.
+
+### Backend endpoints used
+
+`GET /tickets`, `GET /tickets/{ticketNo}`, `GET /interactions/history`, `GET /dashboard/agentic-operations`, `GET /dashboard/channel-performance`, `GET /dashboard/agent-orchestration`, `GET /dashboard/sub-agent-fleet`, `GET /dashboard/agent-performance`
